@@ -8,9 +8,10 @@ const SOURCE_URL = "https://www.jma.go.jp/bosai/wdist/";
 export default function Credit({ compact = false }: Props) {
   if (compact) {
     return (
-      <p className="text-base text-gray-500">
-        出典：気象庁ホームページ「天気分布予報」を加工して作成
-      </p>
+      <div className="text-sm text-gray-500">
+        <p>出典：気象庁ホームページ（{SOURCE_URL}）</p>
+        <p>気象庁「天気分布予報」を加工して作成</p>
+      </div>
     );
   }
 

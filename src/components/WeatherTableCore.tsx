@@ -1,5 +1,5 @@
 import Weather from "@/components/Weather";
-import type { ForecastItem, PrecipRange } from "@/lib/weather";
+import type { ForecastItem } from "@/lib/weather";
 
 type Props = {
   hourly: ForecastItem[];
@@ -8,12 +8,6 @@ type Props = {
 };
 
 const DEFAULT_DISPLAY_TIMES = [3, 6, 9, 12, 15, 18, 21, 24];
-
-function formatPrecip(precip: PrecipRange | null): string {
-  if (!precip) return "-";
-  if (precip.max === null) return `${precip.min}mm〜`;
-  return `${precip.min}〜${precip.max}mm`;
-}
 
 export default function WeatherTableCore({
   hourly,
@@ -73,7 +67,7 @@ export default function WeatherTableCore({
               key={item.hour}
               className="px-3 py-3 text-sky-500 whitespace-nowrap"
             >
-              {formatPrecip(item.precip)}
+              {item.precip ?? "-"}
             </td>
           ))}
         </tr>

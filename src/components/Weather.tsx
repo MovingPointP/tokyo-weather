@@ -5,7 +5,6 @@ import {
   RainSvg,
   RainSnowSvg,
   SnowSvg,
-  UnknownSvg,
 } from "@/components/icons/weatherSvg";
 
 type Props = {
@@ -21,6 +20,7 @@ const SVG_MAP: Record<WeatherType, () => React.ReactElement> = {
 };
 
 export default function Weather({ type }: Props) {
-  const Icon = type ? SVG_MAP[type] : UnknownSvg;
+  if (!type) return <span className="text-2xl text-gray-700">-</span>;
+  const Icon = SVG_MAP[type];
   return <Icon />;
 }

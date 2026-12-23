@@ -105,17 +105,3 @@ export const SnowSvg = () => (
     <SnowFlakes />
   </svg>
 );
-
-export const UnknownSvg = () => (
-  <svg {...SVG_PROPS}>
-    <circle cx="32" cy="32" r="28" fill="#F3F4F6" stroke="#9CA3AF" strokeWidth="2" />
-    <path
-      d="M 24 22 Q 24 14 32 14 Q 40 14 40 22 Q 40 28 32 30 L 32 36"
-      fill="none"
-      stroke="#9CA3AF"
-      strokeWidth="3"
-      strokeLinecap="round"
-    />
-    <circle cx="32" cy="42" r="2.5" fill="#9CA3AF" />
-  </svg>
-);
