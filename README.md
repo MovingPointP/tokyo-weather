@@ -12,7 +12,7 @@
 | -------------- | --------------------- |
 | フレームワーク | Next.js               |
 | ホスティング   | GitHub Pages          |
-| 定期実行       | 外部の cron サービスから GitHub Actions を `workflow_dispatch` で呼ぶ |
+| 定期実行       | cron-job.org から GitHub Actions を `workflow_dispatch` で呼ぶ |
 | 天気データ     | 気象庁ホームページ「天気分布予報」 |
 
 ---
@@ -52,9 +52,9 @@
 
 ### スケジュール
 
-- 外部の cron サービスが、GitHub の API で次のワークフローを `workflow_dispatch` で呼ぶ。GitHub Actions の `schedule` は時刻どおりに動かないことがあるため、時刻が大事なものは外から呼ぶ
-  - `update-weather.yml`: 毎日 **0時**・**6時**・**12時**（JST）。天気を取得してデプロイする
-  - `notify-discord.yml`: 毎日 6時15分（JST）。サイトの URL（`SITE_URL`）を Discord に送る
+- cron-job.org のジョブが、GitHub の API で次のワークフローを `workflow_dispatch` で呼ぶ。GitHub Actions の `schedule` は時刻どおりに動かないことがあるため、時刻が大事なものは外から呼ぶ
+  - `update-weather.yml`（ジョブ `tokyo-weather-update`）: 毎日 **0時**・**6時**・**12時**（JST）。天気を取得してデプロイする
+  - `notify-discord.yml`（ジョブ `tokyo-weather-notify`）: 毎日 6時15分（JST）。サイトの URL（`SITE_URL`）を Discord に送る
 - `keep-alive.yml` だけは GitHub Actions の `schedule` で動く。毎週日曜 9時（JST）に、`keep-alive` ブランチへ空のコミットを送る
 - `update-weather.yml` の実行順序:
   1. `fetch-weather.ts` — 気象庁の天気分布予報から取得 → `src/data/weather.json` に保存
@@ -195,8 +195,8 @@
 tokyo-weather/
 ├── .github/
 │   └── workflows/
-│       ├── update-weather.yml   # 天気の取得・デプロイ（外部から呼ぶ）
-│       ├── notify-discord.yml   # Discord への通知（外部から呼ぶ）
+│       ├── update-weather.yml   # 天気の取得・デプロイ（cron-job.org から呼ぶ）
+│       ├── notify-discord.yml   # Discord への通知（cron-job.org から呼ぶ）
 │       └── keep-alive.yml       # keep-alive ブランチへの空コミット（毎週）
 ├── scripts/
 │   ├── fetch-weather.ts         # 天気取得 → src/data/weather.json
