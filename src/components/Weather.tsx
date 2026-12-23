@@ -1,34 +1,26 @@
-import { getWeatherType } from "@/lib/weatherCode";
+import type { WeatherType } from "@/lib/weather";
 import {
   SunnySvg,
-  MostlySunnySvg,
-  PartlyCloudySvg,
   CloudySvg,
-  FogSvg,
-  DrizzleSvg,
   RainSvg,
+  RainSnowSvg,
   SnowSvg,
-  ThunderstormSvg,
   UnknownSvg,
 } from "@/components/icons/weatherSvg";
 
 type Props = {
-  code: number;
+  type: WeatherType | null;
 };
 
-const SVG_MAP: Record<string, () => React.ReactElement> = {
-  sunny: SunnySvg,
-  mostlySunny: MostlySunnySvg,
-  partlyCloudy: PartlyCloudySvg,
+const SVG_MAP: Record<WeatherType, () => React.ReactElement> = {
+  clear: SunnySvg,
   cloudy: CloudySvg,
-  fog: FogSvg,
-  drizzle: DrizzleSvg,
   rain: RainSvg,
+  rainSnow: RainSnowSvg,
   snow: SnowSvg,
-  thunderstorm: ThunderstormSvg,
 };
 
-export default function Weather({ code }: Props) {
-  const Icon = SVG_MAP[getWeatherType(code)] ?? UnknownSvg;
+export default function Weather({ type }: Props) {
+  const Icon = type ? SVG_MAP[type] : UnknownSvg;
   return <Icon />;
 }

@@ -1,22 +1,19 @@
 import Weather from "@/components/Weather";
-
-type HourlyItem = {
-  hour: number;
-  temp: number;
-  precip: number;
-  weather: number;
-};
+import type { ForecastItem, PrecipRange } from "@/lib/weather";
 
 type Props = {
-  hourly: HourlyItem[];
+  hourly: ForecastItem[];
   displayTimes?: number[];
   className?: string;
 };
 
-const DEFAULT_DISPLAY_TIMES = [
-  0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21,
-  22, 23,
-];
+const DEFAULT_DISPLAY_TIMES = [3, 6, 9, 12, 15, 18, 21, 24];
+
+function formatPrecip(precip: PrecipRange | null): string {
+  if (!precip) return "-";
+  if (precip.max === null) return `${precip.min}mm〜`;
+  return `${precip.min}〜${precip.max}mm`;
+}
 
 export default function WeatherTableCore({
   hourly,
@@ -49,7 +46,7 @@ export default function WeatherTableCore({
           {filtered.map((item) => (
             <td key={item.hour} className="px-3 py-3 text-3xl">
               <div className="flex justify-center">
-                <Weather code={item.weather} />
+                <Weather type={item.weather} />
               </div>
             </td>
           ))}
@@ -63,7 +60,7 @@ export default function WeatherTableCore({
               key={item.hour}
               className="px-3 py-3 text-gray-700 whitespace-nowrap"
             >
-              {item.temp}°C
+              {item.temp === null ? "-" : `${item.temp}°C`}
             </td>
           ))}
         </tr>
@@ -76,7 +73,7 @@ export default function WeatherTableCore({
               key={item.hour}
               className="px-3 py-3 text-sky-500 whitespace-nowrap"
             >
-              {item.precip}mm
+              {formatPrecip(item.precip)}
             </td>
           ))}
         </tr>

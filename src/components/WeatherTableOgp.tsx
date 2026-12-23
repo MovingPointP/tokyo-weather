@@ -1,14 +1,8 @@
 import WeatherTableCore from "@/components/WeatherTableCore";
-
-type HourlyItem = {
-  hour: number;
-  temp: number;
-  precip: number;
-  weather: number;
-};
+import type { ForecastItem } from "@/lib/weather";
 
 type Props = {
-  hourly: HourlyItem[];
+  hourly: ForecastItem[];
 };
 
 const OGP_DISPLAY_TIMES = [6, 9, 12, 15, 18, 21];
