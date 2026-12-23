@@ -2,7 +2,7 @@
 
 ## 概要
 
-東京の今日の天気を表示するシンプルなサイト。毎日0時・6時に自動更新する。
+東京の今日の天気を表示するシンプルなサイト。毎日0時・6時・12時に自動更新する。
 
 ---
 
@@ -12,7 +12,7 @@
 | -------------- | --------------------- |
 | フレームワーク | Next.js               |
 | ホスティング   | GitHub Pages          |
-| 定期実行       | GitHub Actions (cron) |
+| 定期実行       | 外部の cron サービスから GitHub Actions を `workflow_dispatch` で呼ぶ |
 | 天気データ     | 気象庁ホームページ「天気分布予報」 |
 
 ---
@@ -52,8 +52,11 @@
 
 ### スケジュール
 
-- 毎日 **0時** と **6時**（JST）に GitHub Actions が自動実行
-- 実行順序:
+- 外部の cron サービスが、GitHub の API で次のワークフローを `workflow_dispatch` で呼ぶ。GitHub Actions の `schedule` は時刻どおりに動かないことがあるため、時刻が大事なものは外から呼ぶ
+  - `update-weather.yml`: 毎日 **0時**・**6時**・**12時**（JST）。天気を取得してデプロイする
+  - `notify-discord.yml`: 毎日 6時15分（JST）。サイトの URL（`SITE_URL`）を Discord に送る
+- `keep-alive.yml` だけは GitHub Actions の `schedule` で動く。毎週日曜 9時（JST）に、`keep-alive` ブランチへ空のコミットを送る
+- `update-weather.yml` の実行順序:
   1. `fetch-weather.ts` — 気象庁の天気分布予報から取得 → `src/data/weather.json` に保存
   2. `next build` — `weather.json` を読んで静的 HTML を `out/` に出力
   3. `npx serve out/` をバックグラウンドで起動（Playwright がアクセスするため）
@@ -192,7 +195,9 @@
 tokyo-weather/
 ├── .github/
 │   └── workflows/
-│       └── update-weather.yml   # cron実行・デプロイ
+│       ├── update-weather.yml   # 天気の取得・デプロイ（外部から呼ぶ）
+│       ├── notify-discord.yml   # Discord への通知（外部から呼ぶ）
+│       └── keep-alive.yml       # keep-alive ブランチへの空コミット（毎週）
 ├── scripts/
 │   ├── fetch-weather.ts         # 天気取得 → src/data/weather.json
 │   └── generate-ogp.ts          # Playwright で /ogp をスクリーンショット → out/ogp.png
