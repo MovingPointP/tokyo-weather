@@ -1,6 +1,7 @@
 import Title from "@/components/Title";
 import WeatherTable from "@/components/WeatherTable";
 import ClothingSuggestion from "@/components/ClothingSuggestion";
+import Credit from "@/components/Credit";
 import { loadWeatherData } from "@/lib/weather";
 
 export default function Home() {
@@ -12,6 +13,7 @@ export default function Home() {
         <Title updatedAt={updatedAt} />
         <ClothingSuggestion hourly={hourly} />
         <WeatherTable hourly={hourly} />
+        <Credit />
       </div>
     </main>
   );
